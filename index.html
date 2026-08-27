@@ -9,310 +9,636 @@
 <meta property="og:description" content="कल्याण सिंह राजपूत की आगामी हिंदी पुस्तक — शीघ्र प्रकाशित होगी।" />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://kesarkikalam.me" />
+
+<!-- Hindi-first typography. Separate display/body families prevent glyph collision and improve rhythm. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&family=Hind:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hind:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap" rel="stylesheet" />
 
 <style>
-  :root {
-    --ink: #1E1A16;
-    --ink-soft: #4A4038;
-    --paper: #F6EFE2;
-    --paper-deep: #EFE4D2;
-    --paper-line: #E3D5BC;
-    --kesar: #BE7025;
-    --kesar-deep: #95591E;
-    --kesar-soft: #E7C79A;
-    --earth: #5B4433;
-    --font-display: "Noto Serif Devanagari", Georgia, serif;
-    --font-body: "Hind", system-ui, sans-serif;
-    --font-roman: "EB Garamond", Georgia, serif;
-  }
+:root{
+  --bg:#f7f2e9;
+  --surface:#fffdf8;
+  --surface-2:#efe6d7;
+  --ink:#17130f;
+  --muted:#665b50;
+  --line:#ddd1bd;
+  --accent:#b96b20;
+  --accent-2:#8d4e16;
+  --dark:#191510;
+  --dark-muted:#b9ad9d;
+  --max:1180px;
 
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  h1, h2, h3 { font-family: var(--font-display); margin: 0; }
-  p { margin: 0; }
-  a { color: inherit; text-decoration: none; }
-  img, svg { display: block; max-width: 100%; }
-  ::selection { background: var(--kesar-soft); color: var(--ink); }
-  :focus-visible { outline: 2px solid var(--kesar); outline-offset: 3px; border-radius: 2px; }
+  --display:"Noto Serif Devanagari", serif;
+  --body:"Hind", system-ui, sans-serif;
+  --mono:"DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
-  @media (min-width: 640px) { .wrap { padding: 0 40px; } }
-  @media (min-width: 1024px) { .wrap { padding: 0 64px; } }
+  --shadow:0 24px 70px rgba(50,35,20,.10);
+  --radius:24px;
+}
 
-  .eyebrow {
-    font-family: var(--font-roman);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.28em;
-    color: var(--kesar-deep);
-  }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 85% 4%, rgba(185,107,32,.10), transparent 24rem),
+    var(--bg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em}
+::selection{background:#e8c89f;color:var(--ink)}
+:focus-visible{outline:3px solid rgba(185,107,32,.55);outline-offset:4px}
 
-  /* ---------- Running header (book-page style, scroll-spied) ---------- */
-  #runningHeader {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 40;
-    display: none;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity .5s ease;
-    pointer-events: none;
-  }
-  #runningHeader.visible { opacity: 1; }
-  @media (min-width: 640px) { #runningHeader { display: flex; } }
-  .running-pill {
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: 1px solid var(--paper-line);
-    background: rgba(246,239,226,0.92);
-    backdrop-filter: blur(4px);
-    border-radius: 999px;
-    padding: 6px 20px;
-  }
-  .running-pill .folio-num { font-family: var(--font-roman); font-size: .68rem; text-transform: uppercase; letter-spacing: 0.24em; color: var(--ink-soft); }
-  .running-pill .divider { width: 1px; height: 12px; background: var(--paper-line); }
-  .running-pill .folio-title { font-family: var(--font-display); font-size: .82rem; }
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+@media(min-width:760px){.wrap{width:min(var(--max),calc(100% - 80px))}}
 
-  /* ---------- Nav ---------- */
-  header.nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    border-bottom: 1px solid rgba(227,213,188,0.7);
-    background: rgba(246,239,226,0.85);
-    backdrop-filter: blur(4px);
-  }
-  nav.nav-row {
-    max-width: 1152px;
-    margin: 0 auto;
-    padding: 0 24px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  @media (min-width: 640px) { nav.nav-row { padding: 0 40px; height: 80px; } }
-  .brand { font-family: var(--font-display); font-size: 1.15rem; transition: color .2s; }
-  .brand:hover { color: var(--kesar-deep); }
-  .nav-links { display: none; align-items: center; gap: 36px; }
-  @media (min-width: 768px) { .nav-links { display: flex; } }
-  .nav-link { position: relative; font-size: .95rem; color: var(--ink-soft); transition: color .2s; }
-  .nav-link:hover { color: var(--ink); }
-  .nav-link::after {
-    content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
-    background: var(--kesar); transition: width .3s;
-  }
-  .nav-link:hover::after { width: 100%; }
-  .nav-cta {
-    border: 1px solid rgba(190,112,37,0.4);
-    background: rgba(190,112,37,0.1);
-    color: var(--kesar-deep);
-    border-radius: 999px;
-    padding: 6px 18px;
-    font-size: .875rem;
-  }
-  .nav-cta:hover { background: rgba(190,112,37,0.2); }
+.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--accent-2);
+  font-family:var(--mono);
+  font-size:.69rem;
+  font-weight:500;
+  letter-spacing:.08em;
+  line-height:1.4;
+  text-transform:uppercase;
+}
+.eyebrow::before{
+  content:"";
+  width:28px;
+  height:1px;
+  background:currentColor;
+  flex:0 0 auto;
+}
 
-  .hamburger {
-    display: flex; flex-direction: column; justify-content: center; gap: 5px;
-    width: 40px; height: 40px; background: none; border: none; cursor: pointer;
-  }
-  @media (min-width: 768px) { .hamburger { display: none; } }
-  .hamburger span { height: 1px; width: 24px; background: var(--ink); transition: transform .3s, opacity .3s; }
-  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+/* NAV */
+header.nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid rgba(221,209,189,.8);
+  background:rgba(247,242,233,.82);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.nav-row{
+  min-height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{
+  font-family:var(--display);
+  font-size:1.12rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+.brand span{
+  display:inline-block;
+  margin-left:8px;
+  color:var(--accent);
+  font-family:var(--mono);
+  font-size:.58rem;
+  letter-spacing:.05em;
+  vertical-align:middle;
+}
+.nav-links{display:none;align-items:center;gap:32px}
+.nav-link{
+  position:relative;
+  color:var(--muted);
+  font-size:.94rem;
+  font-weight:500;
+  padding:8px 0;
+}
+.nav-link::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:2px;
+  height:1px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:right;
+  transition:transform .3s ease;
+}
+.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:0 17px;
+  border:1px solid rgba(185,107,32,.35);
+  border-radius:999px;
+  color:var(--accent-2);
+  background:rgba(185,107,32,.08);
+  font-size:.88rem;
+  font-weight:600;
+  transition:.25s ease;
+}
+.nav-cta:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-  #mobileMenu {
-    max-height: 0; overflow: hidden; border-top: 1px solid rgba(227,213,188,0.7);
-    transition: max-height .3s ease;
-  }
-  @media (min-width: 768px) { #mobileMenu { display: none; } }
-  #mobileMenu.open { max-height: 240px; }
-  #mobileMenu .inner { padding: 16px 24px; display: flex; flex-direction: column; gap: 4px; }
-  #mobileMenu a.nav-link { padding: 12px 8px; border-radius: 6px; }
-  #mobileMenu a.nav-link:hover { background: var(--paper-deep); }
-  #mobileMenu .nav-cta { text-align: center; margin-top: 8px; }
+.hamburger{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  width:42px;height:42px;
+  border:0;background:transparent;
+  cursor:pointer;
+}
+.hamburger span{display:block;width:23px;height:1.5px;background:var(--ink);transition:.25s ease}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(min-width:800px){
+  .nav-links{display:flex}
+  .hamburger{display:none}
+}
+#mobileMenu{
+  display:none;
+  border-top:1px solid var(--line);
+  padding:10px 0 18px;
+}
+#mobileMenu.open{display:block}
+#mobileMenu .inner{display:grid;gap:4px}
+#mobileMenu a{padding:11px 4px}
 
-  /* ---------- Reveal on scroll ---------- */
-  [data-reveal] {
-    opacity: 0; transform: translateY(18px);
-    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
-  }
-  [data-reveal].revealed { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-  }
+/* HERO */
+.hero{
+  position:relative;
+  min-height:calc(100svh - 74px);
+  display:grid;
+  align-items:center;
+  padding:72px 0 86px;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  width:520px;height:520px;
+  right:-250px;top:-190px;
+  border-radius:50%;
+  background:rgba(185,107,32,.10);
+  filter:blur(70px);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:52px;
+  align-items:center;
+}
+.hero-copy{max-width:690px}
+.hero .eyebrow{margin-bottom:20px}
+.title{
+  max-width:760px;
+  font-size:clamp(3.1rem,9vw,6.6rem);
+  line-height:1.02;
+}
+.tagline{
+  margin-top:18px;
+  color:var(--accent-2);
+  font-family:var(--display);
+  font-size:clamp(1.12rem,2.2vw,1.55rem);
+  line-height:1.55;
+}
+.byline{
+  margin-top:7px;
+  color:var(--muted);
+  font-size:.9rem;
+}
+.lede{
+  max-width:620px;
+  margin-top:30px;
+  color:var(--muted);
+  font-size:clamp(1.02rem,1.8vw,1.18rem);
+  line-height:1.9;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:32px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:0 22px;
+  border-radius:999px;
+  font-size:.9rem;
+  font-weight:600;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:#33271d}
+.btn-secondary{border:1px solid rgba(23,19,15,.22);color:var(--ink);background:rgba(255,253,248,.35)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent-2)}
 
-  /* ---------- Hero ---------- */
-  section.hero { position: relative; overflow: hidden; padding-top: 64px; }
-  @media (min-width: 640px) { section.hero { padding-top: 80px; } }
-  .hero-glow {
-    position: absolute; top: -96px; right: -40px; width: 420px; height: 420px;
-    border-radius: 50%; background: rgba(190,112,37,0.10); filter: blur(70px); pointer-events: none;
-  }
-  .hero-grid {
-    max-width: 1152px; margin: 0 auto; padding: 56px 24px 56px;
-    display: grid; gap: 56px; align-items: center; position: relative;
-  }
-  @media (min-width: 640px) { .hero-grid { padding: 56px 40px; } }
-  @media (min-width: 1024px) {
-    .hero-grid { grid-template-columns: 1.1fr .9fr; gap: 40px; padding: 96px 64px; }
-  }
-  h1.title { font-size: 2.75rem; line-height: 1.15; }
-  @media (min-width: 640px) { h1.title { font-size: 3.75rem; } }
-  @media (min-width: 1024px) { h1.title { font-size: 3.6rem; } }
-  .tagline { font-family: var(--font-display); font-style: italic; color: var(--kesar-deep); font-size: 1.25rem; margin-top: 16px; }
-  @media (min-width: 640px) { .tagline { font-size: 1.5rem; } }
-  .byline { font-family: var(--font-roman); font-size: .875rem; color: var(--ink-soft); margin-top: 8px; letter-spacing: .02em; }
-  .lede { max-width: 42rem; font-size: 1.125rem; line-height: 1.75; color: var(--ink-soft); margin-top: 32px; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 32px;
-    border: 1px solid rgba(190,112,37,0.35); background: rgba(190,112,37,0.1);
-    border-radius: 999px; padding: 8px 16px;
-  }
-  .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--kesar); }
-  .badge span.txt { font-size: .875rem; color: var(--kesar-deep); }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
-  .btn-primary { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 12px 26px; font-size: .9rem; transition: background .2s; }
-  .btn-primary:hover { background: var(--earth); }
-  .btn-secondary { border: 1px solid rgba(30,26,22,0.25); border-radius: 999px; padding: 12px 26px; font-size: .9rem; transition: border-color .2s, color .2s; }
-  .btn-secondary:hover { border-color: var(--kesar); color: var(--kesar-deep); }
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  margin-top:28px;
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:.65rem;
+  letter-spacing:.02em;
+}
+.hero-meta .status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--accent-2);
+}
+.status i{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 5px rgba(185,107,32,.10);
+}
+.hero-art{
+  width:min(100%,470px);
+  justify-self:center;
+  position:relative;
+}
+.art-card{
+  position:relative;
+  aspect-ratio:4/5;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:28px;
+  background:linear-gradient(145deg,#eee2d0,#fbf7ef);
+  box-shadow:var(--shadow);
+  transform:rotate(1deg);
+}
+.art-inner{
+  height:100%;
+  border:1px solid rgba(141,78,22,.25);
+  border-radius:20px;
+  padding:28px;
+  background:rgba(255,253,248,.38);
+  position:relative;
+  overflow:hidden;
+}
+.art-inner::before{
+  content:"";
+  position:absolute;
+  inset:22px;
+  border:1px solid rgba(185,107,32,.20);
+  border-radius:14px;
+}
+.art-copy{
+  position:absolute;
+  left:50px;right:50px;top:58px;
+  text-align:center;
+}
+.art-kicker{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;color:var(--accent-2)}
+.art-title{margin-top:18px;font-size:clamp(1.8rem,5vw,3.3rem);line-height:1.1}
+.art-author{margin-top:12px;color:var(--muted);font-size:.8rem}
+.pen{
+  position:absolute;
+  width:58%;
+  height:18px;
+  left:22%;
+  bottom:24%;
+  transform:rotate(-18deg);
+  border-radius:99px;
+  background:#594231;
+  box-shadow:0 12px 18px rgba(40,25,12,.13);
+}
+.pen::before{
+  content:"";
+  position:absolute;
+  right:-44px;top:2px;
+  border-left:45px solid #cdbda4;
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
+}
+.pen::after{
+  content:"";
+  position:absolute;
+  right:16%;top:-2px;
+  width:16px;height:22px;border-radius:4px;
+  background:var(--accent);
+}
+.ink-dot{
+  position:absolute;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  left:51%;bottom:18%;
+  box-shadow:14px 6px 0 rgba(185,107,32,.55),-12px 7px 0 rgba(185,107,32,.35);
+}
+.art-caption{
+  margin-top:13px;
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:.58rem;
+  letter-spacing:.05em;
+  text-align:center;
+  line-height:1.6;
+}
 
-  .pen-figure { max-width: 480px; margin: 0 auto; }
-  .pen-caption { margin-top: 16px; text-align: center; font-family: var(--font-roman); font-size: .72rem; text-transform: uppercase; letter-spacing: .24em; color: var(--ink-soft); }
+/* SECTION SYSTEM */
+section.pad{
+  padding:92px 0;
+  border-top:1px solid rgba(221,209,189,.82);
+}
+@media(min-width:800px){section.pad{padding:126px 0}}
+.section-head{max-width:650px}
+.section-head h2{
+  margin-top:14px;
+  font-size:clamp(2rem,4vw,3.35rem);
+  line-height:1.18;
+}
+.body-text{
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1.9;
+}
 
-  /* ---------- Sections ---------- */
-  section.pad { padding: 80px 0; border-top: 1px solid rgba(227,213,188,0.7); }
-  @media (min-width: 640px) { section.pad { padding: 112px 0; } }
-  section.pad h2 { font-size: 1.875rem; line-height: 1.25; margin-top: 16px; }
-  @media (min-width: 640px) { section.pad h2 { font-size: 2.25rem; } }
+/* BOOK */
+.intro-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:42px;
+}
+@media(min-width:900px){
+  .intro-grid{grid-template-columns:.8fr 1.2fr;gap:90px}
+}
+.theme-words{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  margin-top:28px;
+}
+.theme-words span{
+  color:var(--ink);
+  font-size:.9rem;
+}
+.theme-words .sep{color:var(--accent)}
+.quote-line{
+  margin-top:30px;
+  padding:18px 0 18px 20px;
+  border-left:2px solid rgba(185,107,32,.55);
+  color:var(--accent-2);
+  font-family:var(--display);
+  font-size:1.08rem;
+  line-height:1.7;
+}
 
-  /* Book intro */
-  .intro-grid { display: grid; gap: 48px; }
-  @media (min-width: 1024px) { .intro-grid { grid-template-columns: .85fr 1.15fr; gap: 64px; } }
-  .intro-grid h2 { max-width: 22rem; }
-  .body-text { max-width: 42rem; font-size: 1.125rem; line-height: 1.75; color: var(--ink-soft); }
-  .theme-words { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .theme-words span.word { font-size: .95rem; }
-  .theme-words span.sep { color: rgba(190,112,37,0.6); margin-left: 12px; }
-  .quote-line {
-    border-left: 2px solid rgba(190,112,37,0.5); padding-left: 20px; margin-top: 32px;
-    font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--earth);
-  }
+/* DARK FEATURE */
+.dark{
+  position:relative;
+  overflow:hidden;
+  background:var(--dark);
+  color:var(--bg);
+}
+.dark::after{
+  content:"केसर";
+  position:absolute;
+  right:-70px;
+  bottom:-80px;
+  color:rgba(255,255,255,.035);
+  font-family:var(--display);
+  font-size:clamp(9rem,25vw,22rem);
+  line-height:1;
+  pointer-events:none;
+}
+.dark .wrap{position:relative;z-index:1}
+.dark .eyebrow{color:#d69a5e}
+.dark .section-head h2{max-width:760px}
+.dark .body-text{
+  max-width:730px;
+  margin-top:28px;
+  color:var(--dark-muted);
+}
+.dark .quote-line{
+  max-width:720px;
+  margin-top:30px;
+  border:0;
+  padding:0;
+  color:#e2b47f;
+  font-size:1.25rem;
+}
 
-  /* Why this book (dark) */
-  section.dark { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); }
-  .dark-glow {
-    position: absolute; bottom: -128px; left: -80px; width: 320px; height: 320px;
-    border-radius: 50%; background: rgba(190,112,37,0.1); filter: blur(70px); pointer-events: none;
-  }
-  section.dark .eyebrow { color: var(--kesar-soft); }
-  section.dark h2 { max-width: 34rem; }
-  section.dark .body-text { color: rgba(246,239,226,0.8); margin-top: 32px; }
-  section.dark .quote-line {
-    border: none; padding: 0; margin-top: 32px; max-width: 34rem;
-    font-size: 1.375rem; color: var(--kesar-soft); font-style: normal; font-weight: 600;
-  }
+/* THEMES */
+.themes-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  margin-top:46px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--line);
+  gap:1px;
+}
+.theme-card{
+  min-height:190px;
+  padding:28px;
+  background:var(--surface);
+  transition:background .25s ease,transform .25s ease;
+}
+.theme-card:hover{background:#f4eadb}
+.theme-index{
+  display:block;
+  color:var(--accent);
+  font-family:var(--mono);
+  font-size:.62rem;
+  letter-spacing:.08em;
+}
+.theme-card h3{margin-top:20px;font-size:1.42rem;line-height:1.25}
+.theme-card p{margin-top:9px;color:var(--muted);font-size:.92rem;line-height:1.7}
+@media(min-width:620px){.themes-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.themes-grid{grid-template-columns:repeat(4,1fr)}}
 
-  /* Themes */
-  .themes-grid {
-    margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 1px;
-    background: var(--paper-line); border: 1px solid var(--paper-line); border-radius: 16px; overflow: hidden;
-  }
-  @media (min-width: 640px) { .themes-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1024px) { .themes-grid { grid-template-columns: repeat(4, 1fr); } }
-  .theme-card { background: var(--paper); padding: 28px; transition: background .2s; }
-  .theme-card:hover { background: var(--paper-deep); }
-  .theme-card h3 { font-size: 1.25rem; transition: color .2s; }
-  .theme-card:hover h3 { color: var(--kesar-deep); }
-  .theme-card p { margin-top: 12px; font-size: .95rem; line-height: 1.6; color: var(--ink-soft); }
+/* COMING SOON */
+.announce{text-align:center;background:var(--surface)}
+.announce .wrap{max-width:760px}
+.announce h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1.15}
+.announce-body{
+  margin:26px auto 0;
+  color:var(--muted);
+  font-size:1.08rem;
+  line-height:2;
+}
+.announce-title{
+  margin:42px auto 0;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+.announce-title .book{font-family:var(--display);font-size:1.5rem}
+.announce-title .author{margin-top:3px;color:var(--muted);font-size:.85rem}
+.announce-date{margin-top:20px;color:var(--accent-2);font-family:var(--mono);font-size:.65rem}
 
-  /* Coming soon */
-  section.announce { text-align: center; position: relative; }
-  .announce-rule { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 96px; height: 1px; background: rgba(190,112,37,0.5); }
-  section.announce h2 { font-size: 2.25rem; }
-  @media (min-width: 640px) { section.announce h2 { font-size: 3rem; } }
-  .announce-body { max-width: 26rem; margin: 28px auto 0; font-size: 1.125rem; line-height: 1.75; color: var(--ink-soft); }
-  .announce-title { margin-top: 40px; }
-  .announce-title p.book { font-family: var(--font-display); font-size: 1.5rem; }
-  .announce-title p.author { font-family: var(--font-roman); font-size: .875rem; color: var(--ink-soft); margin-top: 4px; }
-  .announce-date { margin-top: 24px; font-size: .875rem; color: var(--kesar-deep); }
+/* AUTHOR */
+.author-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+  align-items:start;
+}
+@media(min-width:900px){.author-grid{grid-template-columns:260px 1fr;gap:86px}}
+.author-portrait{
+  width:210px;height:210px;
+  margin:auto;
+  display:grid;place-items:center;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  box-shadow:0 15px 45px rgba(50,35,20,.07);
+}
+.author-portrait svg{width:60%;height:60%}
+.author-copy h2{margin-top:14px;font-size:clamp(2rem,4vw,3.1rem);line-height:1.2}
+.author-copy .body-text{max-width:720px;margin-top:24px}
+.author-note{
+  max-width:720px;
+  margin-top:34px;
+  padding:24px 0 0 20px;
+  border-left:2px solid rgba(185,107,32,.55);
+}
+.author-note h3{font-size:1.15rem}
+.author-note p{
+  margin-top:8px;
+  color:var(--accent-2);
+  font-family:var(--display);
+  font-size:1.05rem;
+  line-height:1.8;
+}
 
-  /* Author */
-  .author-grid { display: grid; gap: 48px; align-items: start; }
-  @media (min-width: 1024px) { .author-grid { grid-template-columns: .5fr 1.5fr; gap: 64px; } }
-  .author-portrait {
-    width: 176px; height: 176px; margin: 0 auto; border-radius: 50%;
-    border: 1px solid rgba(190,112,37,0.3); background: var(--paper-deep);
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-  }
-  @media (min-width: 1024px) { .author-portrait { margin: 0; width: 200px; height: 200px; } }
-  .author-portrait svg { width: 62%; height: 62%; }
-  .author-note {
-    margin-top: 48px; border-left: 2px solid rgba(190,112,37,0.5); padding-left: 24px;
-  }
-  .author-note h3 { font-size: 1.25rem; }
-  .author-note p { margin-top: 12px; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; line-height: 1.6; color: var(--earth); }
+/* FOOTER */
+footer{
+  padding:50px 0 24px;
+  border-top:1px solid var(--line);
+  background:var(--surface-2);
+}
+.footer-row{
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+.footer-brand .name{font-family:var(--display);font-size:1.3rem}
+.footer-brand .tag{margin-top:2px;color:var(--accent-2);font-family:var(--display);font-size:.88rem}
+.footer-brand .by{margin-top:5px;color:var(--muted);font-size:.75rem}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);font-size:.82rem}
+.footer-links a:hover{color:var(--accent-2)}
+.copyright{
+  margin-top:36px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:.58rem;
+}
+@media(min-width:700px){
+  .footer-row{flex-direction:row;align-items:flex-end;justify-content:space-between}
+}
 
-  /* Footer */
-  footer {
-    border-top: 1px solid rgba(227,213,188,0.7); background: var(--paper-deep); padding: 48px 0;
-  }
-  .footer-row { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-  @media (min-width: 640px) { .footer-row { flex-direction: row; align-items: flex-end; justify-content: space-between; text-align: left; } }
-  .footer-brand p.name { font-family: var(--font-display); font-size: 1.25rem; }
-  .footer-brand p.tag { font-family: var(--font-display); font-style: italic; font-size: .875rem; color: var(--kesar-deep); margin-top: 4px; }
-  .footer-brand p.by { font-family: var(--font-roman); font-size: .75rem; color: var(--ink-soft); margin-top: 8px; }
-  .footer-links { display: flex; gap: 24px; }
-  .footer-links a { font-size: .875rem; color: var(--ink-soft); transition: color .2s; }
-  .footer-links a:hover { color: var(--kesar-deep); }
-  .copyright {
-    max-width: 1152px; margin: 32px auto 0; border-top: 1px solid var(--paper-line);
-    padding: 24px 24px 0; text-align: center; font-family: var(--font-roman); font-size: .75rem; color: rgba(74,64,56,0.8);
-  }
-  @media (min-width: 640px) { .copyright { text-align: left; padding: 24px 40px 0; } }
+/* REVEAL */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);
+}
+[data-reveal].revealed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+}
+
+/* RUNNING HEADER */
+#runningHeader{
+  position:fixed;
+  left:50%;
+  top:88px;
+  z-index:80;
+  opacity:0;
+  transform:translate(-50%,-8px);
+  pointer-events:none;
+  transition:.35s ease;
+}
+#runningHeader.visible{opacity:1;transform:translate(-50%,0)}
+.running-pill{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  max-width:min(90vw,600px);
+  padding:7px 13px;
+  border:1px solid rgba(221,209,189,.9);
+  border-radius:999px;
+  background:rgba(255,253,248,.88);
+  backdrop-filter:blur(16px);
+  box-shadow:0 12px 30px rgba(30,20,10,.08);
+}
+.folio-num{
+  font-family:var(--mono);
+  font-size:.58rem;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.running-divider{width:1px;height:13px;background:var(--line)}
+.folio-title{
+  max-width:46vw;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:var(--display);
+  font-size:.72rem;
+}
+
+/* RESPONSIVE SAFETY: no horizontal overflow, no fixed oversized type */
+@media(max-width:420px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .hero{padding-top:54px}
+  .hero-actions .btn{width:100%}
+  .hero-meta{gap:8px 13px}
+  .art-inner{padding:18px}
+  .art-copy{left:35px;right:35px;top:45px}
+  section.pad{padding:76px 0}
+}
 </style>
 </head>
-<body>
 
+<body>
 <div id="runningHeader" aria-hidden="true">
   <div class="running-pill">
     <span class="folio-num" id="folioNum">पृष्ठ १</span>
-    <span class="divider"></span>
+    <span class="running-divider"></span>
     <span class="folio-title" id="folioTitle">केसर की कलम</span>
   </div>
 </div>
 
 <header class="nav">
-  <nav class="nav-row">
-    <a href="#hero" class="brand">केसर की कलम</a>
+  <nav class="nav-row wrap" aria-label="मुख्य नेविगेशन">
+    <a href="#hero" class="brand">केसर की कलम <span>KK / 2026</span></a>
     <div class="nav-links">
       <a href="#pustak" class="nav-link">पुस्तक</a>
+      <a href="#vishay" class="nav-link">विषय</a>
       <a href="#lekhak" class="nav-link">लेखक</a>
       <a href="#shighra" class="nav-cta">जल्द आ रही है</a>
     </div>
-    <button class="hamburger" id="hamburgerBtn" aria-label="मेन्यू खोलें" aria-expanded="false">
+    <button class="hamburger" id="hamburgerBtn" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </nav>
   <div id="mobileMenu">
-    <div class="inner">
+    <div class="inner wrap">
       <a href="#pustak" class="nav-link">पुस्तक</a>
+      <a href="#vishay" class="nav-link">विषय</a>
       <a href="#lekhak" class="nav-link">लेखक</a>
       <a href="#shighra" class="nav-cta">जल्द आ रही है</a>
     </div>
@@ -320,194 +646,166 @@
 </header>
 
 <main>
+<section class="hero" id="hero" data-folio="केसर की कलम">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>कल्याण सिंह राजपूत की आगामी कृति</p>
+      <h1 class="title" data-reveal style="transition-delay:70ms">केसर की कलम</h1>
+      <p class="tagline" data-reveal style="transition-delay:130ms">कलम जो समाज से सवाल करे</p>
+      <p class="byline" data-reveal style="transition-delay:190ms">लेखक — कल्याण सिंह राजपूत</p>
+      <p class="lede" data-reveal style="transition-delay:250ms">
+        कुछ पुस्तकें केवल पढ़ी नहीं जातीं, वे हमें अपने आसपास की दुनिया को नए प्रश्नों के साथ
+        देखने के लिए प्रेरित करती हैं।
+      </p>
 
-  <!-- HERO -->
-  <section class="hero" id="hero" data-folio="केसर की कलम">
-    <div class="hero-glow"></div>
-    <div class="hero-grid">
+      <div class="hero-actions" data-reveal style="transition-delay:310ms">
+        <a href="#pustak" class="btn btn-primary">पुस्तक के बारे में</a>
+        <a href="#lekhak" class="btn btn-secondary">लेखक से जुड़ें</a>
+      </div>
+
+      <div class="hero-meta" data-reveal style="transition-delay:370ms">
+        <span class="status"><i></i> पुस्तक शीघ्र प्रकाशित होगी</span>
+        <span>•</span>
+        <span>हिंदी पुस्तक</span>
+      </div>
+    </div>
+
+    <div class="hero-art" data-reveal style="transition-delay:170ms">
+      <div class="art-card">
+        <div class="art-inner">
+          <div class="art-copy">
+            <p class="art-kicker">एक आगामी कृति</p>
+            <h2 class="art-title">केसर की<br>कलम</h2>
+            <p class="art-author">कल्याण सिंह राजपूत</p>
+          </div>
+          <div class="pen" aria-hidden="true"></div>
+          <div class="ink-dot" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="art-caption">प्रस्तावित आवरण — केवल एक भाव-चित्रण</p>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="pustak" data-folio="पुस्तक के बारे में">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">पुस्तक</p>
+        <h2>केसर की कलम के बारे में</h2>
+      </div>
       <div>
-        <p class="eyebrow" data-reveal>कल्याण सिंह राजपूत की आगामी कृति</p>
-        <h1 class="title" data-reveal style="transition-delay:80ms">केसर की कलम</h1>
-        <p class="tagline" data-reveal style="transition-delay:150ms">कलम जो समाज से सवाल करे</p>
-        <p class="byline" data-reveal style="transition-delay:220ms">लेखक — कल्याण सिंह राजपूत</p>
-        <p class="lede" data-reveal style="transition-delay:300ms">
-          कुछ पुस्तकें केवल पढ़ी नहीं जातीं, वे हमें अपने आसपास की दुनिया को नए प्रश्नों के साथ
-          देखने के लिए प्रेरित करती हैं।
+        <p class="body-text" data-reveal style="transition-delay:80ms">
+          “केसर की कलम” समाज और जीवन को देखने की एक संवेदनशील कोशिश है। यह पुस्तक
+          उन प्रश्नों, अनुभवों और बदलते मूल्यों पर विचार करती है जो हमारे परिवार, रिश्तों,
+          समाज और सार्वजनिक जीवन को प्रभावित कर रहे हैं।
         </p>
-        <div class="badge" data-reveal style="transition-delay:370ms">
-          <span class="dot"></span><span class="txt">पुस्तक शीघ्र प्रकाशित होगी</span>
+        <div class="theme-words" data-reveal style="transition-delay:150ms">
+          <span>मानवता</span><span class="sep">•</span>
+          <span>संस्कार</span><span class="sep">•</span>
+          <span>परिवार</span><span class="sep">•</span>
+          <span>नैतिकता</span><span class="sep">•</span>
+          <span>समाज</span><span class="sep">•</span>
+          <span>युवा</span><span class="sep">•</span>
+          <span>राष्ट्र</span><span class="sep">•</span>
+          <span>व्यवस्था</span>
         </div>
-        <div class="btn-row" data-reveal style="transition-delay:440ms">
-          <a href="#pustak" class="btn-primary">पुस्तक के बारे में</a>
-          <a href="#lekhak" class="btn-secondary">लेखक से जुड़ें</a>
-        </div>
+        <p class="quote-line" data-reveal style="transition-delay:220ms">
+          शेष विचार पुस्तक के पन्नों में आपकी प्रतीक्षा कर रहे हैं।
+        </p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div data-reveal style="transition-delay:200ms">
-        <figure class="pen-figure">
-          <svg viewBox="0 0 480 560" role="img" aria-labelledby="penTitle">
-            <title id="penTitle">एक फाउंटेन पेन आधी लिखी हुई हस्तलिपि के बगल में</title>
-            <g transform="rotate(-1.4 240 280)">
-              <rect x="46" y="40" width="388" height="480" rx="6" fill="#EFE4D2"/>
-              <rect x="46" y="40" width="388" height="480" rx="6" fill="none" stroke="#DED2BC" stroke-width="1.5"/>
-              <rect x="50" y="46" width="388" height="480" rx="6" fill="#1E1A16" opacity="0.05"/>
-              <line x1="92" y1="66" x2="92" y2="494" stroke="#C9772E" stroke-opacity="0.35" stroke-width="1"/>
-              <path d="M112 92 q 52.5 -6 105 0 t 105 0" fill="none" stroke="#4A4038" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 116 q 65 -6 130 0 t 130 0" fill="none" stroke="#4A4038" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 140 q 37.5 -6 75 0 t 75 0" fill="none" stroke="#4A4038" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 176 q 57.5 -6 115 0 t 115 0" fill="none" stroke="#4A4038" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 200 q 47.5 -6 95 0 t 95 0" fill="none" stroke="#4A4038" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 224 q 62.5 -6 125 0 t 125 0" fill="none" stroke="#4A4038" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 260 q 42.5 -6 85 0 t 85 0" fill="none" stroke="#4A4038" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 284 q 55 -6 110 0 t 110 0" fill="none" stroke="#4A4038" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M112 318 q 60 -6 120 0" fill="none" stroke="#BE7025" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
-              <g transform="translate(246 320)">
-                <circle r="5.5" fill="#BE7025" opacity="0.85"/>
-                <circle cx="9" cy="4" r="1.6" fill="#BE7025" opacity="0.6"/>
-                <circle cx="-7" cy="6" r="1.1" fill="#BE7025" opacity="0.5"/>
-              </g>
-              <g transform="translate(120 430) rotate(-11)">
-                <rect x="0" y="0" width="230" height="15" rx="7.5" fill="#5B4433"/>
-                <rect x="150" y="-2" width="18" height="19" rx="3" fill="#BE7025"/>
-                <rect x="176" y="1.5" width="30" height="12" rx="6" fill="#1E1A16" opacity="0.85"/>
-                <path d="M206 3 L236 7.5 L206 12 Z" fill="#DED2BC" stroke="#1E1A16" stroke-width="1"/>
-                <line x1="212" y1="4.5" x2="212" y2="10.5" stroke="#1E1A16" stroke-width="0.8"/>
-              </g>
-            </g>
+<section class="pad dark" id="sawal" data-folio="कुछ सवालों को शब्द मिलना जरूरी है">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">विचार</p>
+      <h2>कुछ सवालों को शब्द मिलना जरूरी है</h2>
+    </div>
+    <p class="body-text" data-reveal style="transition-delay:90ms">
+      बदलते रिश्ते, कमजोर होते संस्कार, तकनीक का बढ़ता प्रभाव, सामाजिक दूरी, व्यवस्था से जुड़ी
+      चिंताएँ और राष्ट्र के प्रति हमारी जिम्मेदारियाँ—इन सबके बीच कुछ सवाल ऐसे हैं जिन्हें
+      अनदेखा नहीं किया जा सकता।
+    </p>
+    <p class="quote-line" data-reveal style="transition-delay:170ms">
+      केसर की कलम उन्हीं सवालों के आसपास विचार करने का एक प्रयास है।
+    </p>
+  </div>
+</section>
+
+<section class="pad" id="vishay" data-folio="विषय">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">विषय</p>
+      <h2>कुछ भाव जो पुस्तक के केंद्र में हैं</h2>
+    </div>
+
+    <div class="themes-grid">
+      <article class="theme-card" data-reveal><span class="theme-index">01</span><h3>मानवता</h3><p>मनुष्य होने के अर्थ और संवेदनशीलता पर चिंतन।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:50ms"><span class="theme-index">02</span><h3>परिवार</h3><p>रिश्तों, संस्कारों और बदलते पारिवारिक मूल्यों की पड़ताल।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:100ms"><span class="theme-index">03</span><h3>नैतिकता</h3><p>सही और गलत के बीच बदलती सामाजिक कसौटियों पर विचार।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:150ms"><span class="theme-index">04</span><h3>समाज</h3><p>हमारे आसपास बदलते व्यवहार और सामाजिक परिस्थितियों को देखने की कोशिश।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:200ms"><span class="theme-index">05</span><h3>युवा</h3><p>ऊर्जा, जिम्मेदारी और भविष्य के निर्माण में युवा शक्ति की भूमिका।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:250ms"><span class="theme-index">06</span><h3>राष्ट्र</h3><p>नागरिक जिम्मेदारी, जनसेवा और राष्ट्र निर्माण पर चिंतन।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:300ms"><span class="theme-index">07</span><h3>व्यवस्था</h3><p>जनता, व्यवस्था और जवाबदेही से जुड़े प्रश्न।</p></article>
+      <article class="theme-card" data-reveal style="transition-delay:350ms"><span class="theme-index">08</span><h3>व्यंग्य</h3><p>गंभीर सामाजिक स्थितियों को व्यंग्य के आईने में देखने का प्रयास।</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pad announce" id="shighra" data-folio="पुस्तक शीघ्र आ रही है">
+  <div class="wrap">
+    <div data-reveal>
+      <p class="eyebrow" style="justify-content:center">प्रकाशन</p>
+      <h2>पुस्तक शीघ्र आ रही है</h2>
+    </div>
+    <p class="announce-body" data-reveal style="transition-delay:90ms">
+      कुछ विचारों को समय चाहिए।<br>कुछ सवालों को शब्द।<br>और कुछ शब्दों को सही समय पर पाठक।
+    </p>
+    <div class="announce-title" data-reveal style="transition-delay:160ms">
+      <p class="book">केसर की कलम</p>
+      <p class="author">कल्याण सिंह राजपूत</p>
+    </div>
+    <p class="announce-date" data-reveal style="transition-delay:230ms">प्रकाशन तिथि शीघ्र घोषित होगी।</p>
+  </div>
+</section>
+
+<section class="pad" id="lekhak" data-folio="लेखक — कल्याण सिंह राजपूत">
+  <div class="wrap">
+    <div class="author-grid">
+      <div data-reveal>
+        <div class="author-portrait" aria-label="लेखक का चित्रात्मक प्रतीक">
+          <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
+            <circle cx="50" cy="38" r="18" fill="none" stroke="#95591E" stroke-width="2.5"/>
+            <path d="M18 88 C18 66 32 54 50 54 C68 54 82 66 82 88" fill="none" stroke="#95591E" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M62 30 L74 18" stroke="#BE7025" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M74 18 L79 23 L67 35 L62 30 Z" fill="#BE7025" opacity=".85"/>
           </svg>
-          <figcaption class="pen-caption">प्रस्तावित आवरण — केवल एक भाव-चित्रण</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- BOOK INTRO -->
-  <section class="pad" id="pustak" data-folio="पुस्तक के बारे में">
-    <div class="wrap">
-      <div class="intro-grid">
-        <div data-reveal>
-          <p class="eyebrow">पुस्तक</p>
-          <h2>केसर की कलम के बारे में</h2>
         </div>
-        <div>
-          <p class="body-text" data-reveal style="transition-delay:80ms">
-            &ldquo;केसर की कलम&rdquo; समाज और जीवन को देखने की एक संवेदनशील कोशिश है। यह पुस्तक
-            उन प्रश्नों, अनुभवों और बदलते मूल्यों पर विचार करती है जो हमारे परिवार, रिश्तों,
-            समाज और सार्वजनिक जीवन को प्रभावित कर रहे हैं।
-          </p>
-          <div class="theme-words" data-reveal style="transition-delay:160ms">
-            <span class="word">मानवता</span><span class="sep">•</span>
-            <span class="word">संस्कार</span><span class="sep">•</span>
-            <span class="word">परिवार</span><span class="sep">•</span>
-            <span class="word">नैतिकता</span><span class="sep">•</span>
-            <span class="word">समाज</span><span class="sep">•</span>
-            <span class="word">युवा</span><span class="sep">•</span>
-            <span class="word">राष्ट्र</span><span class="sep">•</span>
-            <span class="word">व्यवस्था</span>
-          </div>
-          <p class="quote-line" data-reveal style="transition-delay:230ms">
-            शेष विचार पुस्तक के पन्नों में आपकी प्रतीक्षा कर रहे हैं।
-          </p>
+      </div>
+
+      <div class="author-copy">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">लेखक</p>
+          <h2>कल्याण सिंह राजपूत(केसर)</h2>
+        </div>
+        <p class="body-text" data-reveal style="transition-delay:90ms">
+          कल्याण सिंह राजपूत की लेखनी सामाजिक जीवन, मानवीय संवेदनाओं और हमारे समय के महत्वपूर्ण
+          प्रश्नों को समझने और सामने रखने का प्रयास करती है।
+        </p>
+        <p class="announce-date" data-reveal style="transition-delay:160ms;text-align:left">
+          विस्तृत लेखक परिचय शीघ्र उपलब्ध होगा।
+        </p>
+        <div class="author-note" data-reveal style="transition-delay:230ms">
+          <h3>लेखक की कलम से</h3>
+          <p>लेखक का संदेश पुस्तक के प्रकाशन के साथ प्रकाशित किया जाएगा।</p>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- WHY THIS BOOK -->
-  <section class="pad dark" id="sawal" data-folio="कुछ सवालों को शब्द मिलना जरूरी है">
-    <div class="dark-glow"></div>
-    <div class="wrap">
-      <div data-reveal>
-        <p class="eyebrow">विचार</p>
-        <h2>कुछ सवालों को शब्द मिलना जरूरी है</h2>
-      </div>
-      <p class="body-text" data-reveal style="transition-delay:100ms">
-        बदलते रिश्ते, कमजोर होते संस्कार, तकनीक का बढ़ता प्रभाव, सामाजिक दूरी, व्यवस्था से जुड़ी
-        चिंताएँ और राष्ट्र के प्रति हमारी जिम्मेदारियाँ—इन सबके बीच कुछ सवाल ऐसे हैं जिन्हें
-        अनदेखा नहीं किया जा सकता।
-      </p>
-      <p class="quote-line" data-reveal style="transition-delay:190ms">
-        केसर की कलम उन्हीं सवालों के आसपास विचार करने का एक प्रयास है।
-      </p>
-    </div>
-  </section>
-
-  <!-- THEMES -->
-  <section class="pad" id="vishay" data-folio="विषय">
-    <div class="wrap">
-      <div data-reveal>
-        <p class="eyebrow">विषय</p>
-        <h2>कुछ भाव जो पुस्तक के केंद्र में हैं</h2>
-      </div>
-      <div class="themes-grid">
-        <div class="theme-card" data-reveal><h3>मानवता</h3><p>मनुष्य होने के अर्थ और संवेदनशीलता पर चिंतन।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:60ms"><h3>परिवार</h3><p>रिश्तों, संस्कारों और बदलते पारिवारिक मूल्यों की पड़ताल।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:120ms"><h3>नैतिकता</h3><p>सही और गलत के बीच बदलती सामाजिक कसौटियों पर विचार।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:180ms"><h3>समाज</h3><p>हमारे आसपास बदलते व्यवहार और सामाजिक परिस्थितियों को देखने की कोशिश।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:240ms"><h3>युवा</h3><p>ऊर्जा, जिम्मेदारी और भविष्य के निर्माण में युवा शक्ति की भूमिका।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:300ms"><h3>राष्ट्र</h3><p>नागरिक जिम्मेदारी, जनसेवा और राष्ट्र निर्माण पर चिंतन।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:360ms"><h3>व्यवस्था</h3><p>जनता, व्यवस्था और जवाबदेही से जुड़े प्रश्न।</p></div>
-        <div class="theme-card" data-reveal style="transition-delay:420ms"><h3>व्यंग्य</h3><p>गंभीर सामाजिक स्थितियों को व्यंग्य के आईने में देखने का प्रयास।</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMING SOON -->
-  <section class="pad announce" id="shighra" data-folio="पुस्तक शीघ्र आ रही है">
-    <div class="announce-rule"></div>
-    <div class="wrap">
-      <div data-reveal>
-        <p class="eyebrow">प्रकाशन</p>
-        <h2>पुस्तक शीघ्र आ रही है</h2>
-      </div>
-      <p class="announce-body" data-reveal style="transition-delay:100ms">
-        कुछ विचारों को समय चाहिए।<br />कुछ सवालों को शब्द।<br />और कुछ शब्दों को सही समय पर पाठक।
-      </p>
-      <div class="announce-title" data-reveal style="transition-delay:190ms">
-        <p class="book">केसर की कलम</p>
-        <p class="author">कल्याण सिंह राजपूत</p>
-      </div>
-      <p class="announce-date" data-reveal style="transition-delay:260ms">प्रकाशन तिथि शीघ्र घोषित होगी।</p>
-    </div>
-  </section>
-
-  <!-- AUTHOR -->
-  <section class="pad" id="lekhak" data-folio="लेखक — कल्याण सिंह राजपूत">
-    <div class="wrap">
-      <div class="author-grid">
-        <div data-reveal>
-          <div class="author-portrait">
-            <!-- Placeholder portrait — swap the <img> line below in for a real photograph
-                 when one is available: <img src="author-photo.jpg" alt="कल्याण सिंह राजपूत" style="width:100%;height:100%;object-fit:cover;" /> -->
-            <svg viewBox="0 0 100 100" role="img" aria-label="लेखक का चित्रात्मक प्रतीक">
-              <circle cx="50" cy="38" r="18" fill="none" stroke="#95591E" stroke-width="2.5"/>
-              <path d="M18 88 C18 66 32 54 50 54 C68 54 82 66 82 88" fill="none" stroke="#95591E" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M62 30 L74 18" stroke="#BE7025" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M74 18 L79 23 L67 35 L62 30 Z" fill="#BE7025" opacity="0.85"/>
-            </svg>
-          </div>
-        </div>
-        <div>
-          <div data-reveal>
-            <p class="eyebrow">लेखक</p>
-            <h2>कल्याण सिंह राजपूत</h2>
-          </div>
-          <p class="body-text" data-reveal style="transition-delay:100ms">
-            कल्याण सिंह राजपूत की लेखनी सामाजिक जीवन, मानवीय संवेदनाओं और हमारे समय के महत्वपूर्ण
-            प्रश्नों को समझने और सामने रखने का प्रयास करती है।
-          </p>
-          <p class="announce-date" data-reveal style="transition-delay:180ms;text-align:left;margin-top:20px;">
-            विस्तृत लेखक परिचय शीघ्र उपलब्ध होगा।
-          </p>
-          <div class="author-note" data-reveal style="transition-delay:260ms">
-            <h3>लेखक की कलम से</h3>
-            <p>लेखक का संदेश पुस्तक के प्रकाशन के साथ प्रकाशित किया जाएगा।</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  </div>
+</section>
 </main>
 
 <footer>
@@ -520,78 +818,83 @@
       </div>
       <div class="footer-links">
         <a href="#pustak">पुस्तक</a>
+        <a href="#vishay">विषय</a>
         <a href="#lekhak">लेखक</a>
       </div>
     </div>
+    <p class="copyright">© 2026 Kesar Ki Kalam. सर्वाधिकार सुरक्षित।</p>
   </div>
-  <p class="copyright">© 2026 Kesar Ki Kalam. सर्वाधिकार सुरक्षित।</p>
 </footer>
 
 <script>
-  // Mobile menu toggle
-  var hamburger = document.getElementById('hamburgerBtn');
-  var mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', function () {
-    var isOpen = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen);
-    hamburger.setAttribute('aria-label', isOpen ? 'मेन्यू बंद करें' : 'मेन्यू खोलें');
+(() => {
+  const hamburger = document.getElementById("hamburgerBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  hamburger.addEventListener("click", () => {
+    const open = mobileMenu.classList.toggle("open");
+    hamburger.classList.toggle("open", open);
+    hamburger.setAttribute("aria-expanded", String(open));
+    hamburger.setAttribute("aria-label", open ? "मेन्यू बंद करें" : "मेन्यू खोलें");
   });
-  document.querySelectorAll('#mobileMenu a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      mobileMenu.classList.remove('open');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
+
+  mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      hamburger.classList.remove("open");
+      hamburger.setAttribute("aria-expanded", "false");
     });
   });
 
-  // Devanagari numerals for the running header's page count
-  var devDigits = ['०','१','२','३','४','५','६','७','८','९'];
-  function toDevanagari(n) {
-    return String(n).split('').map(function (d) { return devDigits[+d] || d; }).join('');
-  }
-
-  // Scroll reveal
-  var revealEls = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
+          entry.target.classList.add("revealed");
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.18 });
-    revealEls.forEach(function (el) { revealObserver.observe(el); });
+    }, { threshold: .12, rootMargin: "0px 0px -30px 0px" });
+    revealEls.forEach(el => revealObserver.observe(el));
   } else {
-    revealEls.forEach(function (el) { el.classList.add('revealed'); });
+    revealEls.forEach(el => el.classList.add("revealed"));
   }
 
-  // Running header scroll-spy
-  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section[data-folio]'));
-  var runningHeader = document.getElementById('runningHeader');
-  var folioNum = document.getElementById('folioNum');
-  var folioTitle = document.getElementById('folioTitle');
+  const sections = [...document.querySelectorAll("main > section[data-folio]")];
+  const runningHeader = document.getElementById("runningHeader");
+  const folioNum = document.getElementById("folioNum");
+  const folioTitle = document.getElementById("folioTitle");
+  const digits = ["०","१","२","३","४","५","६","७","८","९"];
 
-  if (sections.length && 'IntersectionObserver' in window) {
-    var spyObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          var idx = sections.indexOf(entry.target);
-          if (idx !== -1) {
-            folioNum.textContent = 'पृष्ठ ' + toDevanagari(idx + 1);
-            folioTitle.textContent = entry.target.getAttribute('data-folio');
-          }
+  const devanagariNumber = n => String(n).split("").map(d => digits[Number(d)] ?? d).join("");
+
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const index = sections.indexOf(entry.target);
+        if (index >= 0) {
+          folioNum.textContent = "पृष्ठ " + devanagariNumber(index + 1);
+          folioTitle.textContent = entry.target.dataset.folio || "";
         }
       });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    sections.forEach(function (s) { spyObserver.observe(s); });
+    }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+    sections.forEach(section => spy.observe(section));
   }
 
-  window.addEventListener('scroll', function () {
-    runningHeader.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+  let ticking = false;
+  const updateHeader = () => {
+    runningHeader.classList.toggle("visible", window.scrollY > window.innerHeight * .55);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
   }, { passive: true });
+})();
 </script>
-
 </body>
 </html>
